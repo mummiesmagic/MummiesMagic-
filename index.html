@@ -373,6 +373,53 @@
     <footer>
         &copy; 2026 Mummies Magic • Homemade Bengali Food with Mother's Magic ❤️
     </footer>
+<!-- Realistic AI Welcome Voice Player -->
+<audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
+
+<button id="voiceBtn" onclick="toggleWelcomeVoice()" style="position:fixed; bottom:20px; right:20px; background:linear-gradient(135deg, #b31217, #7d0a0a); color:#f1c40f; border:2px solid #f1c40f; padding:10px 18px; border-radius:30px; font-weight:bold; cursor:pointer; z-index:999; box-shadow:0 4px 15px rgba(0,0,0,0.5); font-size:0.95rem;">
+    🔊 Welcome Voice
+</button>
+
+<script>
+    const audio = document.getElementById('welcomeAudio');
+    const btn = document.getElementById('voiceBtn');
+    let hasPlayed = false;
+
+    function toggleWelcomeVoice() {
+        if (audio.paused) {
+            audio.currentTime = 0;
+            audio.play();
+            btn.innerHTML = '⏸️ Playing...';
+        } else {
+            audio.pause();
+            btn.innerHTML = '🔊 Welcome Voice';
+        }
+    }
+
+    audio.addEventListener('ended', () => {
+        btn.innerHTML = '🔊 Welcome Voice';
+    });
+
+    // Page load par autoplay try karega, aur agar browser roke toh pehle touch/scroll par bajega
+    function startWelcomeOnce() {
+        if (!hasPlayed) {
+            audio.play().then(() => {
+                hasPlayed = true;
+                btn.innerHTML = '⏸️ Playing...';
+            }).catch(() => {
+                // Browser ne bina touch ke block kiya hai, pehle tap par bajega
+            });
+        }
+    }
+
+    window.addEventListener('load', () => {
+        setTimeout(startWelcomeOnce, 600);
+    });
+
+    ['click', 'touchstart', 'scroll'].forEach(evt => {
+        document.addEventListener(evt, startWelcomeOnce, { once: true });
+    });
+</script>
 
 </body>
 </html>
